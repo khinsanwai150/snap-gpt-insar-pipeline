@@ -1,0 +1,33 @@
+<graph id="7_terrain_correction">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${input}</file>
+    </parameters>
+  </node>
+  <node id="Terrain-Correction">
+    <operator>Terrain-Correction</operator>
+    <sources><sourceProduct refid="Read"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <sourceBands>${sourceBands}</sourceBands>
+      <demName>${dem}</demName>
+      <demResamplingMethod>${demResampling}</demResamplingMethod>
+      <imgResamplingMethod>${imgResampling}</imgResamplingMethod>
+      <pixelSpacingInMeter>${pixelSpacing}</pixelSpacingInMeter>
+      <mapProjection>${mapProjection}</mapProjection>
+      <nodataValueAtSea>${nodataAtSea}</nodataValueAtSea>
+      <saveSelectedSourceBand>true</saveSelectedSourceBand>
+      <saveDEM>${saveDEM}</saveDEM>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources><sourceProduct refid="Terrain-Correction"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${output}</file>
+      <formatName>${format}</formatName>
+    </parameters>
+  </node>
+</graph>

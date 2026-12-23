@@ -1,0 +1,12 @@
+<graph id="1d_multilook">
+  <version>1.0</version>
+  <node id="Read"><operator>Read</operator><sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><file>${input}</file></parameters></node>
+  <node id="Multilook"><operator>Multilook</operator>
+    <sources><sourceProduct refid="Read"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><nRgLooks>${rgLooks}</nRgLooks><nAzLooks>${azLooks}</nAzLooks>
+      <outputIntensity>false</outputIntensity><grSquarePixel>${grSquarePixel}</grSquarePixel></parameters></node>
+  <node id="Write"><operator>Write</operator>
+    <sources><sourceProduct refid="Multilook"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><file>${output}</file><formatName>BEAM-DIMAP</formatName></parameters></node>
+</graph>

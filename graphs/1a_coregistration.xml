@@ -1,0 +1,33 @@
+<graph id="1a_coregistration">
+  <version>1.0</version>
+  <node id="Read_master"><operator>Read</operator><sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><file>${master}</file><copyMetadata>true</copyMetadata></parameters></node>
+  <node id="Read_slave"><operator>Read</operator><sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><file>${slave}</file><copyMetadata>true</copyMetadata></parameters></node>
+  <node id="Split_master"><operator>TOPSAR-Split</operator>
+    <sources><sourceProduct refid="Read_master"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><subswath>${subswath}</subswath><selectedPolarisations>${pol}</selectedPolarisations>
+      <firstBurstIndex>${firstBurst}</firstBurstIndex><lastBurstIndex>${lastBurst}</lastBurstIndex></parameters></node>
+  <node id="Split_slave"><operator>TOPSAR-Split</operator>
+    <sources><sourceProduct refid="Read_slave"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><subswath>${subswath}</subswath><selectedPolarisations>${pol}</selectedPolarisations>
+      <firstBurstIndex>${firstBurst}</firstBurstIndex><lastBurstIndex>${lastBurst}</lastBurstIndex></parameters></node>
+  <node id="Orbit_master"><operator>Apply-Orbit-File</operator>
+    <sources><sourceProduct refid="Split_master"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><orbitType>${orbitType}</orbitType><polyDegree>${orbitPolyDegree}</polyDegree><continueOnFail>false</continueOnFail></parameters></node>
+  <node id="Orbit_slave"><operator>Apply-Orbit-File</operator>
+    <sources><sourceProduct refid="Split_slave"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><orbitType>${orbitType}</orbitType><polyDegree>${orbitPolyDegree}</polyDegree><continueOnFail>false</continueOnFail></parameters></node>
+  <node id="Back-Geocoding"><operator>Back-Geocoding</operator>
+    <sources><sourceProduct refid="Orbit_master"/><sourceProduct.1 refid="Orbit_slave"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><demName>${dem}</demName><demResamplingMethod>${demResampling}</demResamplingMethod>
+      <resamplingType>${imgResampling}</resamplingType><maskOutAreaWithoutElevation>true</maskOutAreaWithoutElevation>
+      <outputRangeAzimuthOffset>false</outputRangeAzimuthOffset><outputDerampDemodPhase>false</outputDerampDemodPhase>
+      <disableReramp>false</disableReramp></parameters></node>
+  <node id="ESD"><operator>Azimuth-Shift-Estimation-ESD</operator>
+    <sources><sourceProduct refid="Back-Geocoding"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><cohThreshold>${esdCohThreshold}</cohThreshold><numBlocksPerOverlap>${esdBlocks}</numBlocksPerOverlap></parameters></node>
+  <node id="Write"><operator>Write</operator>
+    <sources><sourceProduct refid="ESD"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement"><file>${output}</file><formatName>BEAM-DIMAP</formatName></parameters></node>
+</graph>

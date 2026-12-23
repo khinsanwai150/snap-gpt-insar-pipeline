@@ -1,0 +1,30 @@
+<graph id="2_goldstein">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${input}</file>
+    </parameters>
+  </node>
+  <node id="Goldstein">
+    <operator>GoldsteinPhaseFiltering</operator>
+    <sources><sourceProduct refid="Read"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <alpha>${alpha}</alpha>
+      <useAdaptiveAlpha>${adaptiveAlpha}</useAdaptiveAlpha>
+      <FFTSizeString>${fftSize}</FFTSizeString>
+      <windowSizeString>${winSize}</windowSizeString>
+      <useCoherenceMask>${useCohMask}</useCoherenceMask>
+      <coherenceThreshold>${filtCohThreshold}</coherenceThreshold>
+    </parameters>
+  </node>
+  <node id="Write">
+    <operator>Write</operator>
+    <sources><sourceProduct refid="Goldstein"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${output}</file>
+      <formatName>BEAM-DIMAP</formatName>
+    </parameters>
+  </node>
+</graph>

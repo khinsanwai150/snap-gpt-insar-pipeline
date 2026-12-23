@@ -1,0 +1,25 @@
+<graph id="3_snaphu_export">
+  <version>1.0</version>
+  <node id="Read">
+    <operator>Read</operator>
+    <sources/>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <file>${input}</file>
+    </parameters>
+  </node>
+  <node id="SnaphuExport">
+    <operator>SnaphuExport</operator>
+    <sources><sourceProduct refid="Read"/></sources>
+    <parameters class="com.bc.ceres.binding.dom.XppDomElement">
+      <targetFolder>${targetFolder}</targetFolder>
+      <statCostMode>${statCostMode}</statCostMode>
+      <initMethod>${initMethod}</initMethod>
+      <numberOfTileRows>${tileRows}</numberOfTileRows>
+      <numberOfTileCols>${tileCols}</numberOfTileCols>
+      <numberOfProcessors>${nProc}</numberOfProcessors>
+      <rowOverlap>${rowOverlap}</rowOverlap>
+      <colOverlap>${colOverlap}</colOverlap>
+      <tileCostThreshold>${tileCostThreshold}</tileCostThreshold>
+    </parameters>
+  </node>
+</graph>
